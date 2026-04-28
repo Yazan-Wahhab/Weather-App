@@ -7,17 +7,29 @@ export const baseOptions: ApexOptions = {
     toolbar: { show: false },
     background: "#13181e", // خلفية المخطط موحدة
   },
-  xaxis: {
-    labels: { show: true, colors: "#aaa", fontSize: "12px" },
-    axisBorder: { show: true, color: "#888" },
-    axisTicks: { show: true, color: "#888" },
-  },
-  yaxis: {
+xaxis: {
+  labels: {
     show: true,
-    labels: { show: true, style: { colors: "#aaa", fontSize: "12px" } },
-    axisBorder: { show: true, color: "#888" },
-    axisTicks: { show: true, color: "#888" },
+    style: {
+      colors: "#aaa",
+      fontSize: "12px",
+    },
   },
+  axisBorder: { show: true, color: "#888" },
+  axisTicks: { show: true, color: "#888" },
+},
+yaxis: {
+  show: true,
+  labels: {
+    show: true,
+    style: {
+      colors: "#aaa",
+      fontSize: "12px",
+    },
+  },
+  axisBorder: { show: true, color: "#888" },
+  axisTicks: { show: true, color: "#888" },
+},
   grid: { show: false },
   stroke: { curve: "smooth", width: 3 },
   fill: {

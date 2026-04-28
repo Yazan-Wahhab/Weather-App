@@ -6,7 +6,7 @@ import {
     useMapEvents,
 } from "react-leaflet";
 import { useState } from "react";
-
+import type { LeafletMouseEvent } from "leaflet";
 interface MapPickerProps {
     onSelectLocation: (lat: number, lon: number) => void;
 }
@@ -16,7 +16,7 @@ const MapPicker: React.FC<MapPickerProps> = ({ onSelectLocation }) => {
 
     const MapClickHandler = () => {
         useMapEvents({
-            click(e) {
+            click(e: LeafletMouseEvent) {
                 const { lat, lng } = e.latlng;
                 setPosition([lat, lng]);
                 onSelectLocation(lat, lng); // نرسل الإحداثيات للـ App

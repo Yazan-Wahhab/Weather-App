@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./App.module.css";
 import { WeatherDataFetch } from "./class";
 import { WeatherSunriseFetch } from "./sunrise";
@@ -13,24 +13,24 @@ import "leaflet/dist/leaflet.css";
 import {
     WiDaySunny,
     WiCloud,
-    WiRain,
-    WiRaindrop,
+    // WiRain,
+    // WiRaindrop,
     WiShowers,
-    WiSprinkle,
-    WiWindy,
+    // WiSprinkle,
+    // WiWindy,
     WiStrongWind,
     WiThermometer,
 } from "react-icons/wi";
 import WeatherChart from "./WeatherChart";
-import ChartRain from "./chartRain";
-import ChartWind from "./chartWind";
+import ChartRain from "./ChartRain";
+import ChartWind from "./ChartWind";
 import CitySearch from "./CitySearch";
 import MapPicker from "./MapPicker";
 function App() {
     const [showMap, setShowMap] = useState(false);
-    const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(
-        null,
-    );
+    // const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(
+    //     null,
+    // );
     const fetchWeatherByCoords = async (lat: number, lon: number) => {
         const query = `${lat},${lon}`;
 
@@ -53,14 +53,14 @@ function App() {
     };
 
     const handleLocationSelect = (lat: number, lon: number) => {
-        setCoords({ lat, lon });
+        // setCoords({ lat, lon });
         setShowMap(false);
 
         // لما يختار المستخدم الموقع، نعمل fetch للطقس بالإحداثيات
         fetchWeatherByCoords(lat, lon);
     };
 
-    const ref = useRef();
+    // const ref = useRef();
     const [city, setCity] = useState("Aleppo");
     const [selectedCity, setSelectedCity] = useState<string>(city);
 
@@ -161,6 +161,7 @@ function App() {
                             </div>
                             <div>
                                 <button
+                                    aria-label="Open map"
                                     className={styles.mapDiv}
                                     onClick={() => setShowMap(true)}
                                 >
@@ -539,7 +540,7 @@ function App() {
                         <div className={styles.lastRight}>
                             <h2>7-Day Forecast</h2>
                             <div className={styles.daysRight}>
-                                {sevenChange?.days.map((ele) => {
+                                {sevenChange?.days?.map((ele) => {
                                     return (
                                         <div className={styles.divOfDays}>
                                             <div className={styles.partOneDays}>

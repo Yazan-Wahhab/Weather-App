@@ -1,4 +1,4 @@
-interface HourlyWeather {
+export interface HourlyWeather {
     time: string;
     temp_c: number;
     temp_f: number;
